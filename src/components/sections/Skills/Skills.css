@@ -71,7 +71,8 @@
 .skills__delete-button,
 .skills__toggle,
 .skills__add-button,
-.skills__save-button {
+.skills__save-button,
+.skills__sort-button {
   padding: 8px 14px;
   border: 1px solid var(--color-border);
   border-radius: 6px;
@@ -83,18 +84,27 @@
 .skills__delete-button:hover,
 .skills__toggle:hover,
 .skills__add-button:hover,
-.skills__save-button:hover {
+.skills__save-button:hover,
+.skills__sort-button:hover {
   background-color: #f5f5f5;
 }
 
 .skills__search,
 .skills__category,
+.skills__category-select,
 .skills__add-input,
 .skills__edit-input {
   min-height: 36px;
   padding: 6px 10px;
   border: 1px solid var(--color-border);
   border-radius: 6px;
+  font: inherit;
+}
+
+.skills__category-select {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  cursor: pointer;
 }
 
 .skills__delete-button {
