@@ -29,6 +29,7 @@ const Skills = () => {
     isLoading: isSkillsLoading,
     isError: isSkillsError,
   } = useGetSkillsQuery();
+
   const [
     addSkillRequest,
     {
@@ -38,12 +39,20 @@ const Skills = () => {
       reset: resetAddSkill,
     },
   ] = useAddSkillMutation();
+
   const [deleteSkillRequest] = useDeleteSkillMutation();
   const [updateSkillRequest] = useUpdateSkillMutation();
   const [updateSkillCategoryRequest] = useUpdateSkillCategoryMutation();
 
   const { isOpen: isVisible, toggle } = useToggle(true);
-  const skillCategories = ["language", "other"] as const;
+
+  const skillCategories: SkillCategory[] = [
+    "language",
+    "frontend",
+    "tools",
+    "team",
+  ];
+
   const [searchParams, setSearchParams] = useSearchParams();
   const search = searchParams.get("search") ?? "";
 
@@ -57,6 +66,7 @@ const Skills = () => {
   if (paramsGetCategory !== null && isSkillCategory(paramsGetCategory)) {
     category = paramsGetCategory;
   }
+
   const [sortOrder, setSortOrder] = useState<SortOrder>("asc");
 
   const filteredSkills = useMemo(() => {
@@ -67,6 +77,7 @@ const Skills = () => {
         normalizedSearch,
       );
       const matchesCategory = category === "all" || skill.category === category;
+
       return matchesSearch && matchesCategory;
     });
   }, [skills, search, category]);
@@ -104,6 +115,7 @@ const Skills = () => {
 
   const handleSearchChange = (event: ChangeEvent<HTMLInputElement>) => {
     const changedSearch = event.currentTarget.value;
+
     setSearchParams((prev) => {
       if (changedSearch.length) {
         prev.set("search", changedSearch);
@@ -116,14 +128,18 @@ const Skills = () => {
   };
 
   const handleAddSkill = useCallback(
-    async (skillName: string): Promise<boolean> => {
+    async (
+      skillName: string,
+      skillCategory: SkillCategory,
+    ): Promise<boolean> => {
       if (!isValidSkillName(skillName)) {
         return false;
       }
+
       try {
         await addSkillRequest({
           name: skillName.trim(),
-          category: "other",
+          category: skillCategory,
         }).unwrap();
 
         return true;
@@ -150,12 +166,14 @@ const Skills = () => {
 
   const handleCategoryChange = (event: ChangeEvent<HTMLSelectElement>) => {
     const selectedCategory = event.currentTarget.value as SkillFilter;
+
     setSearchParams((prev) => {
       if (selectedCategory === "all") {
         prev.delete("category");
       } else {
         prev.set("category", selectedCategory);
       }
+
       return prev;
     });
   };
@@ -165,11 +183,13 @@ const Skills = () => {
       if (!isValidSkillName(skillName, skillId)) {
         return false;
       }
+
       try {
         await updateSkillRequest({
           skillId,
           skillName: skillName.trim(),
         }).unwrap();
+
         return true;
       } catch (error) {
         console.error("Ошибка изменения навыка:", error);
@@ -193,55 +213,97 @@ const Skills = () => {
   };
 
   if (isSkillsLoading) {
-    return <p>Загрузка навыков...</p>;
+    return (
+      <section className="skills">
+        <div className="container">
+          <p className="skills__message">Загрузка навыков...</p>
+        </div>
+      </section>
+    );
   }
 
   if (isSkillsError) {
-    return <p>Не удалось загрузить навыки. Попробуйте позже.</p>;
+    return (
+      <section className="skills">
+        <div className="container">
+          <p className="skills__message skills__message--error">
+            Не удалось загрузить навыки. Попробуйте позже.
+          </p>
+        </div>
+      </section>
+    );
   }
 
   return (
     <section className="skills">
       <div className="container">
-        <h2 className="skills__title">Навыки</h2>
+        <div className="skills__intro">
+          <span className="skills__eyebrow">MY SKILLS</span>
+          <h1 className="skills__title">Навыки</h1>
+          <p className="skills__description">
+            Интерактивный список технологий и инструментов. Здесь можно искать,
+            фильтровать, добавлять и редактировать элементы.
+          </p>
+        </div>
 
-        <SkillFilters
-          search={search}
-          category={category}
-          sortOrder={sortOrder}
-          onSearchChange={handleSearchChange}
-          onCategoryChange={handleCategoryChange}
-          onSortOrderChange={handleSortOrderChange}
-        />
+        <div className="skills__panel">
+          <div className="skills__panel-header">
+            <div>
+              <h2 className="skills__subtitle">Список навыков</h2>
+              <p className="skills__count">Найдено: {filteredSkills.length}</p>
+            </div>
 
-        {isVisible &&
-          (sortedByNameSkills.length > 0 ? (
-            <ul className="skills__list">
-              {sortedByNameSkills.map((skill) => (
-                <SkillItem
-                  skill={skill}
-                  key={skill.id}
-                  onDeleteSkill={handleDeleteSkill}
-                  onUpdateSkill={handleUpdateSkill}
-                  onUpdateSkillCategory={handleUpdateSkillCategory}
-                />
-              ))}
-            </ul>
-          ) : (
-            <p className="skills__empty">Ничего не найдено</p>
-          ))}
+            <button className="skills__toggle" type="button" onClick={toggle}>
+              {buttonText}
+            </button>
+          </div>
 
-        <button className="skills__toggle" onClick={toggle}>
-          {buttonText}
-        </button>
+          <SkillFilters
+            search={search}
+            category={category}
+            sortOrder={sortOrder}
+            onSearchChange={handleSearchChange}
+            onCategoryChange={handleCategoryChange}
+            onSortOrderChange={handleSortOrderChange}
+          />
 
-        <AddSkillForm
-          onAddSkill={handleAddSkill}
-          isLoading={isAddingSkill}
-          isError={isAddSkillError}
-          isSuccess={isAddSkillSuccess}
-          reset={resetAddSkill}
-        />
+          {isVisible && (
+            <>
+              {sortedByNameSkills.length > 0 ? (
+                <ul className="skills__list">
+                  {sortedByNameSkills.map((skill) => (
+                    <SkillItem
+                      skill={skill}
+                      key={skill.id}
+                      onDeleteSkill={handleDeleteSkill}
+                      onUpdateSkill={handleUpdateSkill}
+                      onUpdateSkillCategory={handleUpdateSkillCategory}
+                    />
+                  ))}
+                </ul>
+              ) : (
+                <p className="skills__empty">Ничего не найдено</p>
+              )}
+            </>
+          )}
+        </div>
+
+        <div className="skills__add-section">
+          <div className="skills__add-heading">
+            <h2 className="skills__subtitle">Добавить навык</h2>
+            <p className="skills__add-description">
+              Новый элемент появится в общем списке.
+            </p>
+          </div>
+
+          <AddSkillForm
+            onAddSkill={handleAddSkill}
+            isLoading={isAddingSkill}
+            isError={isAddSkillError}
+            isSuccess={isAddSkillSuccess}
+            reset={resetAddSkill}
+          />
+        </div>
       </div>
     </section>
   );

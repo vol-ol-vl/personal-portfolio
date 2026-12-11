@@ -1,32 +1,29 @@
-import './Footer.css';
+import "./Footer.css";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
     <footer className="footer">
-      <div className="container">
+      <div className="container footer__inner">
+        <div className="footer__brand">
+          <span className="footer__name">Olga Volkova</span>
+          <span className="footer__role">Frontend Developer</span>
+        </div>
+
         <div className="footer__links">
           <a
-            className="footer__link"
             href="https://github.com/vol-ol-vl"
             target="_blank"
             rel="noopener noreferrer"
           >
-            github.com/vol-ol-vl
+            GitHub ↗
           </a>
 
-          <a
-            className="footer__link"
-            href="mailto:vol.ol.vl@yandex.ru"
-          >
-            vol.ol.vl@yandex.ru
-          </a>
+          <a href="mailto:vol.ol.vl@yandex.ru">Email ↗</a>
         </div>
 
-        <p className="footer__copyright">
-          &copy; {currentYear}
-        </p>
+        <p className="footer__copyright">© {currentYear} Olga Volkova</p>
       </div>
     </footer>
   );

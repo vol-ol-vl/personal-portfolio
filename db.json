@@ -1,49 +1,27 @@
 {
   "skills": [
-    {
-      "id": 1,
-      "name": "React",
-      "category": "other"
-    },
-    {
-      "id": 2,
-      "name": "JavaScript",
-      "category": "language"
-    },
-    {
-      "id": 3,
-      "name": "Ajax",
-      "category": "language"
-    },
-    {
-      "id": 4,
-      "name": "REST API",
-      "category": "other"
-    },
-    {
-      "id": 5,
-      "name": "HTML",
-      "category": "other"
-    },
-    {
-      "id": 6,
-      "name": "CSS",
-      "category": "other"
-    },
-    {
-      "id": 9,
-      "name": "Git",
-      "category": "other"
-    },
-    {
-      "name": "RTK Query",
-      "category": "other",
-      "id": 11
-    },
-    {
-      "name": "БЭМ",
-      "category": "other",
-      "id": 12
-    }
+    { "id": 1, "name": "React", "category": "frontend" },
+    { "id": 2, "name": "JavaScript", "category": "language" },
+    { "id": 4, "name": "REST API", "category": "team" },
+    { "id": 5, "name": "HTML5", "category": "language" },
+    { "id": 6, "name": "CSS3", "category": "language" },
+    { "id": 9, "name": "Git", "category": "tools" },
+    { "id": 11, "name": "RTK Query", "category": "frontend" },
+    { "id": 13, "name": "TypeScript", "category": "language" },
+    { "id": 14, "name": "Redux Toolkit", "category": "frontend" },
+    { "id": 15, "name": "React Router", "category": "frontend" },
+    { "id": 16, "name": "Vue.js", "category": "frontend" },
+    { "id": 17, "name": "React Hook Form", "category": "frontend" },
+    { "id": 18, "name": "Zod", "category": "frontend" },
+    { "id": 19, "name": "Bootstrap", "category": "frontend" },
+    { "id": 20, "name": "GitLab", "category": "tools" },
+    { "id": 21, "name": "Vite", "category": "tools" },
+    { "id": 22, "name": "Webpack", "category": "tools" },
+    { "id": 23, "name": "Docker", "category": "tools" },
+    { "id": 24, "name": "WordPress", "category": "tools" },
+    { "id": 25, "name": "Figma", "category": "team" },
+    { "id": 26, "name": "Atlassian Jira", "category": "team" },
+    { "id": 27, "name": "Atlassian Confluence", "category": "team" },
+    { "id": 28, "name": "Code Review", "category": "team" }
   ]
 }

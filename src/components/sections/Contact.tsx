@@ -1,36 +1,40 @@
-import { useState, type ChangeEvent } from "react";
-
-import './Contact.css';
+import "./Contact.css";
 
 const Contact = () => {
-  const [inputName, setInputName] = useState('Ольга');
-
-  const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
-    setInputName(event.currentTarget.value);
-  };
-
   return (
     <section className="contact">
       <div className="container">
-        <h2 className="contact__title">
-          Связаться со мной
-        </h2>
+        <div className="contact__intro">
+          <span className="contact__eyebrow">CONTACT</span>
+          <h1 className="contact__title">Давайте обсудим сотрудничество</h1>
+          <p className="contact__description">
+            Открыта к предложениям и интересным задачам в области
+            Frontend-разработки. Буду рада обсудить возможное сотрудничество.
+          </p>
+        </div>
 
         <div className="contact__content">
-          <label className="contact__label" htmlFor="contact-name">
-            Ваше имя
-          </label>
+          <a className="contact__card" href="mailto:vol.ol.vl@yandex.ru">
+            <span className="contact__card-label">Электронная почта</span>
+            <span className="contact__card-value">vol.ol.vl@yandex.ru</span>
+            <span className="contact__card-action">Написать письмо →</span>
+          </a>
 
-          <input
-            className="contact__input"
-            id="contact-name"
-            value={inputName}
-            onChange={handleChange}
-          />
+          <a
+            className="contact__card"
+            href="https://github.com/vol-ol-vl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span className="contact__card-label">GitHub</span>
+            <span className="contact__card-value">github.com/vol-ol-vl</span>
+            <span className="contact__card-action">Посмотреть проекты →</span>
+          </a>
+        </div>
 
-          <p className="contact__greeting">
-            Привет, {inputName}!
-          </p>
+        <div className="contact__note">
+          <span className="contact__note-label">Формат работы</span>
+          <p>Удалённый, гибридный или офисный формат. Москва.</p>
         </div>
       </div>
     </section>

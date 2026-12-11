@@ -3,48 +3,117 @@ import type { Skill } from "../types/skill";
 export const initialSkills: Skill[] = [
   {
     id: 1,
-    name: 'JavaScript',
-    category: 'language'
+    name: "JavaScript",
+    category: "language",
   },
   {
     id: 2,
-    name: 'Ajax',
-    category: 'other'
+    name: "TypeScript",
+    category: "language",
   },
   {
     id: 3,
-    name: 'REST API',
-    category: 'other'
+    name: "HTML5",
+    category: "language",
   },
   {
     id: 4,
-    name: 'HTML',
-    category: 'other'
+    name: "CSS3",
+    category: "language",
   },
   {
     id: 5,
-    name: 'CSS',
-    category: 'other'
+    name: "React",
+    category: "frontend",
   },
   {
     id: 6,
-    name: 'Webpack',
-    category: 'language'
+    name: "Redux Toolkit",
+    category: "frontend",
   },
   {
     id: 7,
-    name: 'Gulp',
-    category: 'other'
+    name: "RTK Query",
+    category: "frontend",
   },
   {
     id: 8,
-    name: 'Git',
-    category: 'other'
+    name: "React Router",
+    category: "frontend",
   },
   {
     id: 9,
-    name: 'SVN',
-    category: 'other'
+    name: "Vue.js",
+    category: "frontend",
   },
-  
+  {
+    id: 10,
+    name: "React Hook Form",
+    category: "frontend",
+  },
+  {
+    id: 11,
+    name: "Zod",
+    category: "frontend",
+  },
+  {
+    id: 12,
+    name: "Bootstrap",
+    category: "frontend",
+  },
+  {
+    id: 13,
+    name: "Git",
+    category: "tools",
+  },
+  {
+    id: 14,
+    name: "GitLab",
+    category: "tools",
+  },
+  {
+    id: 15,
+    name: "Vite",
+    category: "tools",
+  },
+  {
+    id: 16,
+    name: "Webpack",
+    category: "tools",
+  },
+  {
+    id: 17,
+    name: "Docker",
+    category: "tools",
+  },
+  {
+    id: 18,
+    name: "WordPress",
+    category: "tools",
+  },
+  {
+    id: 19,
+    name: "Figma",
+    category: "team",
+  },
+  {
+    id: 20,
+    name: "Atlassian Jira",
+    category: "team",
+  },
+  {
+    id: 21,
+    name: "Atlassian Confluence",
+    category: "team",
+  },
+  {
+    id: 22,
+    name: "Code Review",
+    category: "team",
+  },
+  {
+    id: 23,
+    name: "REST API",
+    category: "team",
+  },
 ];

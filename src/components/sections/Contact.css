@@ -1,31 +1,115 @@
 .contact {
   padding-block: var(--section-spacing);
-  background-color: #f5f7fa;
+}
+
+.contact__intro {
+  max-width: 680px;
+  margin-bottom: 44px;
+}
+
+.contact__eyebrow {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: var(--color-accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
 }
 
 .contact__title {
-  margin-bottom: 24px;
-  font-size: 2rem;
+  margin-bottom: 16px;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+}
+
+.contact__description {
+  max-width: 580px;
+  color: var(--color-text-secondary);
+  font-size: 1rem;
+  line-height: 1.7;
 }
 
 .contact__content {
-  max-width: 500px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
 }
 
-.contact__label {
-  display: block;
-  margin-bottom: 8px;
-}
-
-.contact__input {
-  width: 100%;
-  min-height: 40px;
-  padding: 8px 12px;
+.contact__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 28px;
   border: 1px solid var(--color-border);
-  border-radius: 6px;
+  border-radius: 18px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    background-color 0.2s ease;
 }
 
-.contact__greeting {
-  margin-top: 16px;
-  font-size: 1.125rem;
+.contact__card:hover {
+  border-color: var(--color-accent);
+  background: var(--color-surface-soft);
+  transform: translateY(-3px);
+}
+
+.contact__card-label,
+.contact__note-label {
+  margin-bottom: 12px;
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+}
+
+.contact__card-value {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  font-weight: 700;
+}
+
+.contact__card-action {
+  margin-top: 20px;
+  color: var(--color-accent);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.contact__note {
+  margin-top: 28px;
+  padding: 22px 26px;
+  border-radius: 14px;
+  background: var(--color-surface-soft);
+}
+
+.contact__note-label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 650;
+}
+
+.contact__note p {
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+@media (max-width: 650px) {
+  .contact__content {
+    grid-template-columns: 1fr;
+  }
+
+  .contact__card {
+    padding: 22px;
+  }
+
+  .contact__intro {
+    margin-bottom: 32px;
+  }
 }

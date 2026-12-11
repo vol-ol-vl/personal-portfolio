@@ -6,6 +6,8 @@ import SkillsPage from "./pages/SkillsPage";
 import ContactPage from "./pages/ContactPage";
 import SkillsContextPage from "./pages/SkillsContextPage";
 import FormValidationPage from "./pages/FormValidationPage";
+import TechnologiesPage from "./pages/TechnologiesPage";
+import ProjectsPage from "./pages/ProjectsPage";
 
 export const router = createBrowserRouter([
   {
@@ -15,6 +17,14 @@ export const router = createBrowserRouter([
       {
         index: true,
         element: <Home />,
+      },
+      {
+        path: "technologies",
+        element: <TechnologiesPage />,
+      },
+      {
+        path: "projects",
+        element: <ProjectsPage />,
       },
       {
         path: "skills",
