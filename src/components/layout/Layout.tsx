@@ -1,24 +1,23 @@
 import { Outlet } from "react-router";
-import { useAppSelector } from "../../store/hooks";
 
-import Header from "./Header"
-import Footer from "./Footer"
+import Header from "./Header";
+import Footer from "./Footer";
 
 import { profile } from "../../data/profile";
+import { useTheme } from "../../context/theme/ThemeContext";
 
 const Layout = () => {
-    
-    const skills = useAppSelector(state => state.skills);
-    return (
-        <>
-            <Header 
-                name={profile.name}
-                role={profile.role}
-                skillCount={skills.length} />
-            <Outlet />
-            <Footer />
-        </>
-    )
+  const { theme } = useTheme();
+
+  return (
+    <div className={`app app--${theme}`}>
+      <Header name={profile.name} role={profile.role} />
+      <main>
+        <Outlet />
+      </main>
+      <Footer />
+    </div>
+  );
 };
 
 export default Layout;

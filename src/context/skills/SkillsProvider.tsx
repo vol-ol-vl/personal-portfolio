@@ -14,7 +14,7 @@ export const SkillsProvider = ({ children }: SkillsProviderProps) => {
   const [skills, dispatch] = useReducer(skillsReducer, initialSkills);
 
   const addSkill = (skillName: string) => {
-    const newSkill = createSkill(nextSkillId.current++, skillName, "other");
+    const newSkill = createSkill(nextSkillId.current++, skillName, "frontend");
 
     dispatch({
       type: "addSkill",

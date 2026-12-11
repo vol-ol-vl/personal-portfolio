@@ -31,6 +31,7 @@ const SkillItem = ({
   const handleSkillNameChange = (event: ChangeEvent<HTMLInputElement>) => {
     setSkillName(event.currentTarget.value);
   };
+
   const handleEditClick = () => {
     setSkillName(skill.name);
     setUpdateError(false);
@@ -41,7 +42,9 @@ const SkillItem = ({
     try {
       setIsDeleting(true);
       setDeleteError(false);
+
       const isDeleted = await onDeleteSkill(skill.id);
+
       if (isDeleted === false) {
         setDeleteError(true);
       }
@@ -57,6 +60,7 @@ const SkillItem = ({
     try {
       setIsSaving(true);
       setUpdateError(false);
+
       const isUpdated = await onUpdateSkill(skill.id, skillName);
 
       if (isUpdated) {
@@ -85,42 +89,60 @@ const SkillItem = ({
             value={skillName}
             disabled={isSaving}
             onChange={handleSkillNameChange}
+            aria-label={`Название навыка ${skill.name}`}
           />
 
           <button
             className="skills__save-button"
+            type="button"
             disabled={isSaving}
             onClick={handleUpdateSkill}
           >
-            Сохранить
+            {isSaving ? "Сохранение..." : "Сохранить"}
           </button>
-          {updateError && <span>Обновление завершилось неудачно</span>}
+
+          {updateError && (
+            <span className="skills__error">Не удалось обновить навык.</span>
+          )}
         </div>
       ) : (
         <div className="skills__info">
           <span className="skills__name">{skill.name}</span>
 
-          <button className="skills__edit-button" onClick={handleEditClick}>
-            Редактировать
+          <button
+            className="skills__edit-button"
+            type="button"
+            onClick={handleEditClick}
+          >
+            Изменить
           </button>
         </div>
       )}
+
       <select
         className="skills__category-select"
         value={skill.category}
         onChange={handleCategoryChange}
+        aria-label={`Категория навыка ${skill.name}`}
       >
-        <option value="language">Язык</option>
-        <option value="other">Другое</option>
+        <option value="language">Языки и веб</option>
+        <option value="frontend">Frontend</option>
+        <option value="tools">Инструменты</option>
+        <option value="team">Дизайн и команда</option>
       </select>
+
       <button
         className="skills__delete-button"
+        type="button"
         disabled={isDeleting}
         onClick={handleDeleteSkill}
       >
-        Удалить
+        {isDeleting ? "Удаление..." : "Удалить"}
       </button>
-      {deleteError && <span>Удаление завершилось неудачно</span>}
+
+      {deleteError && (
+        <span className="skills__error">Не удалось удалить навык.</span>
+      )}
     </li>
   );
 };
