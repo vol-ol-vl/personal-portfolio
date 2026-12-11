@@ -1,20 +1,25 @@
 # Personal Portfolio
 
-\<p align="center"> \*\*Frontend Developer Portfolio\*\* \<br /> A personal portfolio built with React and TypeScript to showcase frontend skills, projects, and practical experience with modern React tools. \</p>
+**Frontend Developer Portfolio**
 
-\<p align="center"> \<img src="[https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)" alt="React 19" /> \<img src="[https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white)" alt="TypeScript" /> \<img src="[https://img.shields.io/badge/Redux_Toolkit-2.13-764ABC?logo=redux&logoColor=white](https://img.shields.io/badge/Redux_Toolkit-2.13-764ABC?logo=redux&logoColor=white)" alt="Redux Toolkit" /> \<img src="[https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white](https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white)" alt="Vite" /> \</p>
+A personal portfolio built with React and TypeScript to showcase frontend skills, selected projects, and practical experience with modern frontend tools.
+
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Redux Toolkit](https://img.shields.io/badge/Redux_Toolkit-2.13-764ABC?logo=redux&logoColor=white)](https://redux-toolkit.js.org/)
+[![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
 
 ## Preview
 
-|       Home       |  Projects  |
-| :--------------: | :--------: |
-|                  |            |
-| **Technologies** | **Skills** |
-|                  |            |
+|                        Home                        |                  Projects                  |
+| :------------------------------------------------: | :----------------------------------------: |
+|         ![Home page](screenshots/home.png)         | ![Projects page](screenshots/projects.png) |
+|                  **Technologies**                  |                 **Skills**                 |
+| ![Technologies page](screenshots/technologies.png) |   ![Skills page](screenshots/skills.png)   |
 
 ## About
 
-This portfolio presents my frontend development skills, selected projects, and experience.
+This portfolio presents my frontend development skills, selected projects, and professional experience.
 
 The application also serves as a practical space for exploring React concepts and comparing different approaches to state management and form handling.
 
@@ -58,7 +63,7 @@ The application also serves as a practical space for exploring React concepts an
 - CSS
 - JSON Server
 
-## Application Structure
+## Application Pages
 
 | Route              | Description                                           |
 | ------------------ | ----------------------------------------------------- |
@@ -83,24 +88,21 @@ These implementations make it possible to compare different state management pat
 
 ```text
 src/
-├── assets/                 # Images and other assets
+├── assets/
 ├── components/
-│   ├── forms/              # Forms and validation
-│   ├── layout/             # Header, Footer, Layout
-│   └── sections/           # Page sections and UI components
+│   ├── forms/
+│   ├── layout/
+│   └── sections/
 ├── context/
-│   ├── skills/             # Skills Context API
-│   └── theme/              # Theme context and provider
-├── data/                   # Initial data and profile information
-├── hooks/                  # Custom React hooks
-├── pages/                  # Application pages
+│   ├── skills/
+│   └── theme/
+├── data/
+├── hooks/
+├── pages/
 ├── store/
-│   ├── api/                # RTK Query API
-│   ├── hooks.ts            # Typed Redux hooks
-│   ├── skillsSlice.ts      # Skills slice
-│   └── store.ts            # Redux store
-├── types/                  # TypeScript types
-└── utils/                  # Utility functions
+│   └── api/
+├── types/
+└── utils/
 ```
 
 ## Getting Started
@@ -133,7 +135,7 @@ Start the JSON Server in a separate terminal:
 npm run server
 ```
 
-Start the Vite development server:
+Start the development server:
 
 ```bash
 npm run dev
@@ -143,13 +145,11 @@ The application will be available at `http://localhost:5173`.
 
 ### Build
 
-Create a production build:
-
 ```bash
 npm run build
 ```
 
-Run ESLint:
+### Lint
 
 ```bash
 npm run lint
@@ -157,6 +157,4 @@ npm run lint
 
 ---
 
-\<p align="center">
-&#x20; Built with React, TypeScript, and curiosity.
-\</p>
+Built with React, TypeScript, and curiosity.
